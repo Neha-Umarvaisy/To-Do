@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff7eb3">
+  <title>Nehaa 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<!-- ✨ Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- 🌈 Animated BG Orbs -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="app" id="app">
+
+  <!-- 🔝 Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="avatar-ring">
+        <span class="avatar-emoji">🌸</span>
+      </div>
+      <div>
+        <h1>Nehaa</h1>
+        <span class="subtitle">your vibe planner ✨</span>
+      </div>
+    </div>
+    <button id="themeToggle" class="icon-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <!-- 📅 Date Display -->
+  <div class="date-box" id="dateBox">
+    <span class="date-emoji">📅</span>
+    <span id="todayDate"></span>
+  </div>
+
+  <!-- ✏️ Input -->
+  <div class="input-box" id="inputBox">
+    <div class="input-wrapper">
+      <span class="input-icon">✨</span>
+      <input type="text" id="taskInput" placeholder="what's the plan today?" onkeydown="handleKey(event)">
+    </div>
+    <select id="prioritySelect" class="priority-select">
+      <option value="low">🟢 Easy</option>
+      <option value="medium" selected>🟡 Normal</option>
+      <option value="high">🔴 Urgent</option>
+    </select>
+    <button class="add-btn" onclick="addTask()">
+      <span class="btn-text">Add</span>
+      <span class="btn-icon">➕</span>
+    </button>
+  </div>
+
+  <!-- 📊 Progress -->
+  <div class="progress-container">
+    <div class="progress-header">
+      <span class="progress-label">Today's Progress</span>
+      <span id="progressPercent" class="progress-percent">0%</span>
+    </div>
+    <div class="progress">
+      <div id="progressBar">
+        <div class="progress-shine"></div>
+      </div>
+    </div>
+    <p id="motivation" class="motivation-text"></p>
+  </div>
+
+  <!-- 🔍 Filter Bar -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+    <button class="filter-btn" onclick="filterTasks('active', this)">Active</button>
+    <button class="filter-btn" onclick="filterTasks('done', this)">Done ✅</button>
+    <button class="filter-btn danger" onclick="clearDone()">Clear done 🗑️</button>
+  </div>
+
+  <!-- 📜 Task List -->
+  <ul id="taskList"></ul>
+
+  <!-- 🎉 Empty State -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-emoji">🌸</div>
+    <p>Nothing here yet~<br>Add your first task!</p>
+  </div>
+
+</div>
+
+<!-- 🎉 Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
